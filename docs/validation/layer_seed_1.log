@@ -1,0 +1,8 @@
+  INFO: DONE asserted, STATUS=00000001 after 3 polls
+  PASS result[0] = 2798 (matches golden)
+  PASS result[1] = 2943 (matches golden)
+  PASS result[2] = 1625 (matches golden)
+  PASS result[3] = 1220 (matches golden)
+
+AXI LAYER TB: PASS - layer computed over AXI matches Python reference
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/axi/axi_layer_tb.sv:104: Verilog $finish

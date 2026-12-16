@@ -1,0 +1,2 @@
+CSR TB: PASS seed=2 operations=1000
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/csr_tb.sv:90: Verilog $finish

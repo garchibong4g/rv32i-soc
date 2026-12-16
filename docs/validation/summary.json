@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "test": "layer",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "layer_seed_1.log"
+    },
+    {
+      "test": "stall",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "stall_seed_1.log"
+    },
+    {
+      "test": "stall",
+      "seed": 2,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "stall_seed_2.log"
+    },
+    {
+      "test": "stall",
+      "seed": 3,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "stall_seed_3.log"
+    },
+    {
+      "test": "stall",
+      "seed": 4,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "stall_seed_4.log"
+    },
+    {
+      "test": "stall",
+      "seed": 5,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "stall_seed_5.log"
+    },
+    {
+      "test": "gpio",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "gpio_seed_1.log"
+    },
+    {
+      "test": "decoder",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "decoder_seed_1.log"
+    },
+    {
+      "test": "socprog",
+      "seed": 1,
+      "simulator": "iverilog",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "socprog_seed_1.log"
+    },
+    {
+      "test": "bus",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "bus_seed_1.log"
+    },
+    {
+      "test": "csr",
+      "seed": 1,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "csr_seed_1.log"
+    },
+    {
+      "test": "csr",
+      "seed": 2,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "csr_seed_2.log"
+    },
+    {
+      "test": "csr",
+      "seed": 3,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "csr_seed_3.log"
+    },
+    {
+      "test": "csr",
+      "seed": 4,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "csr_seed_4.log"
+    },
+    {
+      "test": "csr",
+      "seed": 5,
+      "simulator": "verilator",
+      "status": "PASS",
+      "returncode": 0,
+      "log": "csr_seed_5.log"
+    }
+  ],
+  "coverage_ok": true,
+  "elapsed_seconds": 7.51
+}

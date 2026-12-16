@@ -1,0 +1,8 @@
+  INFO: DONE under random stalls after 3 polls
+  PASS result[0] = 2798 (matches golden, under stalls)
+  PASS result[1] = 2943 (matches golden, under stalls)
+  PASS result[2] = 1625 (matches golden, under stalls)
+  PASS result[3] = 1220 (matches golden, under stalls)
+
+AXI STALL TB: PASS - layer matches golden under random bus backpressure
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/axi/axi_stall_tb.sv:127: Verilog $finish

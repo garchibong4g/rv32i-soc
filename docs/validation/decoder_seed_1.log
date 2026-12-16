@@ -1,0 +1,11 @@
+  PASS IMEM @00000010 -> 100000 (unmapped=0)
+  PASS DMEM @10000040 -> 010000 (unmapped=0)
+  PASS ACCEL @20000010 -> 001000 (unmapped=0)
+  PASS UART @30000004 -> 000100 (unmapped=0)
+  PASS TIMER @30001004 -> 000010 (unmapped=0)
+  PASS GPIO @30002004 -> 000001 (unmapped=0)
+  PASS unmapped @40000000 -> DECERR (um=1)
+  PASS unmapped @30003000 -> DECERR (um=1)
+
+AXI_DECODER TB: ALL TESTS PASSED (aliasing fixed, DECERR works)
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/axi/axi_decoder_tb.sv:32: Verilog $finish

@@ -57,3 +57,15 @@ results, checks them in software, and writes a pass/fail code to a mailbox.
 - Spec corrections folded in: 64→16→10 MLP is TWO layer passes (not three);
   start with polling (RV32I base has no trap/CSR hardware); PPA = LUT/FF/BRAM/DSP
   + timing + a labeled power estimate, reported separately.
+
+## Register generation and CI
+
+The accelerator register decoder, firmware definitions and register table are generated from `regs/accel.json`. A separate 16-register fixture tests RW, RO, W1C and WO behavior. See [register generation and regression](docs/register_generation.md) for commands, scope and limitations.
+
+```bash
+python3 tools/reggen.py regs/accel.json --check
+python3 -m unittest discover -s tests -v
+python3 tools/regress.py
+```
+
+GitHub Actions runs generation checks, existing Icarus tests and seeded Verilator tests with merged code coverage on each push and pull request.

@@ -2,15 +2,16 @@
 #ifndef ACCEL_H
 #define ACCEL_H
 #include <stdint.h>
+#include "accel_csr.h"
 #define ACCEL_BASE 0x20000000u
 #define REG(off)   (*(volatile uint32_t*)(ACCEL_BASE + (off)))
-#define A_WEIGHT   0x00
-#define A_ACT      0x04
-#define A_CTRL     0x08
-#define A_STATUS   0x0C
-#define A_RES0     0x10
-#define CTRL_START    0x1
-#define CTRL_RSTCNT   0x2
-#define STATUS_DONE   0x1
+#define A_WEIGHT   ACCEL_CSR_WEIGHT_OFFSET
+#define A_ACT      ACCEL_CSR_ACT_OFFSET
+#define A_CTRL     ACCEL_CSR_CTRL_OFFSET
+#define A_STATUS   ACCEL_CSR_STATUS_OFFSET
+#define A_RES0     ACCEL_CSR_RESULT0_OFFSET
+#define CTRL_START    ACCEL_CSR_CTRL_START_MASK
+#define CTRL_RSTCNT   ACCEL_CSR_CTRL_RSTCNT_MASK
+#define STATUS_DONE   ACCEL_CSR_STATUS_DONE_MASK
 #define RESULT_MBOX (*(volatile uint32_t*)0x10000FFC)  // pass/fail mailbox
 #endif
