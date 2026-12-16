@@ -1,0 +1,150 @@
+iverilog -g2012 -o build_bus.vvp ../rtl/mac_pe.sv ../rtl/systolic_array.sv ../rtl/nn_accel.sv ../rtl/dmem.sv ../rtl/soc_bus.sv ../tb/soc_bus_tb.sv
+vvp build_bus.vvp
+  PASS RAM round-trip: deadbeef
+  PASS GPIO write visible: 000000a5
+  PASS GPIO readback: 000000a5
+  PASS accelerator through bus: results = [7 11 13 17]
+
+SOC_BUS TB: ALL TESTS PASSED
+../tb/soc_bus_tb.sv:131: $finish called at 771000 (1ps)
+iverilog -g2012 -o axi.vvp ../rtl/axi/axi4lite_master.sv ../rtl/axi/axi4lite_gpio.sv ../tb/axi/axi_m2s_tb.sv
+vvp axi.vvp
+  PASS AXI write: gpio_out = 000000a5
+  PASS AXI read:  readback = 000000a5
+  PASS AXI read:  gpio_in  = cafe0007
+  PASS completion: 3 acc_ready pulses for 3 transactions
+
+AXI4-LITE M2S TB: ALL TESTS PASSED
+../tb/axi/axi_m2s_tb.sv:111: $finish called at 160000 (1ps)
+iverilog -g2012 -o dec.vvp ../rtl/axi/axi_decoder.sv ../tb/axi/axi_decoder_tb.sv
+vvp dec.vvp
+  PASS IMEM @00000010 -> 100000 (unmapped=0)
+  PASS DMEM @10000040 -> 010000 (unmapped=0)
+  PASS ACCEL @20000010 -> 001000 (unmapped=0)
+  PASS UART @30000004 -> 000100 (unmapped=0)
+  PASS TIMER @30001004 -> 000010 (unmapped=0)
+  PASS GPIO @30002004 -> 000001 (unmapped=0)
+  PASS unmapped @40000000 -> DECERR (um=1)
+  PASS unmapped @30003000 -> DECERR (um=1)
+
+AXI_DECODER TB: ALL TESTS PASSED (aliasing fixed, DECERR works)
+../tb/axi/axi_decoder_tb.sv:32: $finish called at 8000 (1ps)
+iverilog -g2012 -o layer.vvp ../rtl/mac_pe.sv ../rtl/systolic_array.sv ../rtl/nn_accel.sv ../rtl/axi/axi4lite_master.sv ../rtl/axi/axi4lite_accel.sv ../tb/axi/axi_layer_tb.sv
+vvp layer.vvp
+  INFO: DONE asserted, STATUS=00000001 after 3 polls
+  PASS result[0] = 2798 (matches golden)
+  PASS result[1] = 2943 (matches golden)
+  PASS result[2] = 1625 (matches golden)
+  PASS result[3] = 1220 (matches golden)
+
+AXI LAYER TB: PASS - layer computed over AXI matches Python reference
+../tb/axi/axi_layer_tb.sv:104: $finish called at 1520000 (1ps)
+iverilog -g2012 -o stall.vvp ../rtl/mac_pe.sv ../rtl/systolic_array.sv ../rtl/nn_accel.sv ../rtl/axi/axi4lite_master.sv ../rtl/axi/axi4lite_accel.sv ../tb/axi/axi_stall_tb.sv
+vvp stall.vvp
+  INFO: DONE under random stalls after 3 polls
+  PASS result[0] = 2798 (matches golden, under stalls)
+  PASS result[1] = 2943 (matches golden, under stalls)
+  PASS result[2] = 1625 (matches golden, under stalls)
+  PASS result[3] = 1220 (matches golden, under stalls)
+
+AXI STALL TB: PASS - layer matches golden under random bus backpressure
+../tb/axi/axi_stall_tb.sv:127: $finish called at 1710000 (1ps)
+iverilog -g2012 -o soc_prog.vvp ../rtl/rv32i_pkg.sv ../rtl/alu32.sv ../rtl/regfile32.sv ../rtl/imm_gen.sv ../rtl/branch_unit.sv ../rtl/control_unit.sv ../rtl/lsu.sv ../rtl/rv32i_core.sv ../rtl/imem.sv ../rtl/axi_dmem_sc.sv ../rtl/mac_pe.sv ../rtl/systolic_array.sv ../rtl/nn_accel.sv ../rtl/axi/axi4lite_accel_sc.sv ../rtl/rv32i_soc_axi.sv ../tb/axi/soc_prog_tb.sv
+../rtl/control_unit.sv:23: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/imm_gen.sv:20: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:33: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:33: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:33: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:57: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:67: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/lsu.sv:67: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/rv32i_core.sv:152: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/rv32i_core.sv:296: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/rv32i_core.sv:453: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/axi/axi4lite_accel_sc.sv:87: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/axi/axi4lite_accel_sc.sv:87: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../rtl/control_unit.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/control_unit.sv:100: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/control_unit.sv:117: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/alu32.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/branch_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/lsu.sv:36: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/lsu.sv:58: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/lsu.sv:68: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/rv32i_core.sv:155: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+../rtl/rv32i_core.sv:438: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+vvp soc_prog.vvp
+WARNING: ../rtl/imem.sv:15: $readmemh(../sw/fw/prog.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 0  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1055000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1055000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1065000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1075000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1075000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1095000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1365000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1375000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1375000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1385000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1405000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1675000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1675000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1685000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1695000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1695000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1715000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1985000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1995000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 1995000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 2005000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 2025000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 2075000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+WARNING: ../rtl/lsu.sv:58: value is unhandled for priority or unique case statement
+         Time: 2075000  Scope: soc_prog_tb.u_soc.u_core.u_lsu
+
+  cycles run        : 213
+  result mailbox    : 600d600d
+
+SOC PROGRAM TB: PASS - CPU ran compiled C, computed the layer over AXI, result verified in software
+../tb/axi/soc_prog_tb.sv:46: $finish called at 2130000 (1ps)

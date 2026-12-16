@@ -39,14 +39,17 @@ module nn_accel #(
   output logic [31:0] rdata
 );
 
-  // ------------------------------------------------------------------
-  // Register offsets
-  // ------------------------------------------------------------------
-  localparam logic [4:0] REG_WEIGHT = 5'h00;
-  localparam logic [4:0] REG_ACT    = 5'h04;
-  localparam logic [4:0] REG_CTRL   = 5'h08;
-  localparam logic [4:0] REG_STATUS = 5'h0C;
-  localparam logic [4:0] REG_RES0   = 5'h10;   // RES1..3 are +4 each
+  // Register decode is generated from regs/accel.json.
+  logic weight_wr, act_wr, ctrl_wr;
+  logic [7:0] weight_data, act_data;
+  logic [1:0] ctrl_data;
+  accel_csr u_csr (
+    .clk, .rst, .sel, .we, .addr, .wdata, .wstrb(4'hf), .rdata,
+    .weight_wr, .weight_data, .act_wr, .act_data, .ctrl_wr, .ctrl_data,
+    .status_i({busy, done}),
+    .result0_i(result[0]), .result1_i(result[1]),
+    .result2_i(result[2]), .result3_i(result[3])
+  );
 
   // ------------------------------------------------------------------
   // Input buffers, filled by CPU writes
@@ -203,44 +206,21 @@ module nn_accel #(
     end else begin
       start_pulse <= 1'b0;             // one-cycle pulse
 
-      if (sel && we) begin
-        case (addr)
-          REG_WEIGHT: begin
-            weight_buf[w_count] <= $signed(wdata[7:0]);
-            if (w_count < N*N-1) w_count <= w_count + 1'b1;
-          end
-          REG_ACT: begin
-            act_buf[a_count] <= $signed(wdata[7:0]);
-            if (a_count < N-1) a_count <= a_count + 1'b1;
-          end
-          REG_CTRL: begin
-            if (wdata[0]) start_pulse <= 1'b1;   // start
-            if (wdata[1]) begin                  // reset write counters
-              w_count <= '0;
-              a_count <= '0;
-            end
-          end
-          default: ;
-        endcase
+      if (weight_wr) begin
+        weight_buf[w_count] <= $signed(weight_data);
+        if (w_count < N*N-1) w_count <= w_count + 1'b1;
+      end
+      if (act_wr) begin
+        act_buf[a_count] <= $signed(act_data);
+        if (a_count < N-1) a_count <= a_count + 1'b1;
+      end
+      if (ctrl_wr) begin
+        if (ctrl_data[0]) start_pulse <= 1'b1;
+        if (ctrl_data[1]) begin
+          w_count <= '0;
+          a_count <= '0;
+        end
       end
     end
   end
-
-  // ------------------------------------------------------------------
-  // CPU read path
-  // ------------------------------------------------------------------
-  always_comb begin
-    rdata = 32'h0;
-    if (sel && !we) begin
-      case (addr)
-        REG_STATUS: rdata = {30'h0, busy, done};
-        REG_RES0:      rdata = result[0];
-        (REG_RES0+5'h4): rdata = result[1];
-        (REG_RES0+5'h8): rdata = result[2];
-        (REG_RES0+5'hC): rdata = result[3];
-        default:      rdata = 32'h0;
-      endcase
-    end
-  end
-
 endmodule

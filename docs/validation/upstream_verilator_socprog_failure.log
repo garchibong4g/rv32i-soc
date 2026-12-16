@@ -1,0 +1,6 @@
+
+  cycles run        : 213
+  result mailbox    : bad0bad0
+
+SOC PROGRAM TB: FAIL - program ran but result mismatch
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc-baseline/tb/axi/soc_prog_tb.sv:46: Verilog $finish

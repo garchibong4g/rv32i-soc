@@ -1,0 +1,7 @@
+  PASS RAM round-trip: deadbeef
+  PASS GPIO write visible: 000000a5
+  PASS GPIO readback: 000000a5
+  PASS accelerator through bus: results = [7 11 13 17]
+
+SOC_BUS TB: ALL TESTS PASSED
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/soc_bus_tb.sv:131: Verilog $finish

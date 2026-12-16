@@ -1,0 +1,78 @@
+{
+  "name": "accel_csr",
+  "address_width": 5,
+  "registers": [
+    {
+      "name": "WEIGHT",
+      "offset": 0,
+      "width": 8,
+      "access": "WO"
+    },
+    {
+      "name": "ACT",
+      "offset": 4,
+      "width": 8,
+      "access": "WO"
+    },
+    {
+      "name": "CTRL",
+      "offset": 8,
+      "width": 2,
+      "access": "WO",
+      "fields": [
+        {
+          "name": "START",
+          "lsb": 0,
+          "width": 1
+        },
+        {
+          "name": "RSTCNT",
+          "lsb": 1,
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "offset": 12,
+      "width": 2,
+      "access": "RO",
+      "fields": [
+        {
+          "name": "DONE",
+          "lsb": 0,
+          "width": 1
+        },
+        {
+          "name": "BUSY",
+          "lsb": 1,
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "RESULT0",
+      "offset": 16,
+      "width": 32,
+      "access": "RO"
+    },
+    {
+      "name": "RESULT1",
+      "offset": 20,
+      "width": 32,
+      "access": "RO"
+    },
+    {
+      "name": "RESULT2",
+      "offset": 24,
+      "width": 32,
+      "access": "RO"
+    },
+    {
+      "name": "RESULT3",
+      "offset": 28,
+      "width": 32,
+      "access": "RO"
+    }
+  ]
+}

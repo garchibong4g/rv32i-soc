@@ -1,0 +1,126 @@
+[
+  {
+    "name": "layer",
+    "top": "axi_layer_tb",
+    "sources": [
+      "rtl/mac_pe.sv",
+      "rtl/systolic_array.sv",
+      "rtl/generated/accel_csr.sv",
+      "rtl/nn_accel.sv",
+      "rtl/axi/axi4lite_master.sv",
+      "rtl/axi/axi4lite_accel.sv",
+      "tb/axi/axi_layer_tb.sv"
+    ],
+    "pass_marker": "AXI LAYER TB: PASS",
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "name": "stall",
+    "top": "axi_stall_tb",
+    "sources": [
+      "rtl/mac_pe.sv",
+      "rtl/systolic_array.sv",
+      "rtl/generated/accel_csr.sv",
+      "rtl/nn_accel.sv",
+      "rtl/axi/axi4lite_master.sv",
+      "rtl/axi/axi4lite_accel.sv",
+      "tb/axi/axi_stall_tb.sv"
+    ],
+    "pass_marker": "AXI STALL TB: PASS",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "gpio",
+    "top": "axi_m2s_tb",
+    "sources": [
+      "rtl/axi/axi4lite_master.sv",
+      "rtl/axi/axi4lite_gpio.sv",
+      "tb/axi/axi_m2s_tb.sv"
+    ],
+    "pass_marker": "AXI4-LITE M2S TB: ALL TESTS PASSED",
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "name": "decoder",
+    "top": "dec_tb",
+    "sources": [
+      "rtl/axi/axi_decoder.sv",
+      "tb/axi/axi_decoder_tb.sv"
+    ],
+    "pass_marker": "AXI_DECODER TB: ALL TESTS PASSED",
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "name": "socprog",
+    "top": "soc_prog_tb",
+    "sources": [
+      "rtl/rv32i_pkg.sv",
+      "rtl/alu32.sv",
+      "rtl/regfile32.sv",
+      "rtl/imm_gen.sv",
+      "rtl/branch_unit.sv",
+      "rtl/control_unit.sv",
+      "rtl/lsu.sv",
+      "rtl/rv32i_core.sv",
+      "rtl/imem.sv",
+      "rtl/axi_dmem_sc.sv",
+      "rtl/mac_pe.sv",
+      "rtl/systolic_array.sv",
+      "rtl/generated/accel_csr.sv",
+      "rtl/nn_accel.sv",
+      "rtl/axi/axi4lite_accel_sc.sv",
+      "rtl/rv32i_soc_axi.sv",
+      "tb/axi/soc_prog_tb.sv"
+    ],
+    "pass_marker": "SOC PROGRAM TB: PASS",
+    "seeds": [
+      1
+    ],
+    "simulator": "iverilog"
+  },
+  {
+    "name": "bus",
+    "top": "soc_bus_tb",
+    "sources": [
+      "rtl/mac_pe.sv",
+      "rtl/systolic_array.sv",
+      "rtl/generated/accel_csr.sv",
+      "rtl/nn_accel.sv",
+      "rtl/dmem.sv",
+      "rtl/soc_bus.sv",
+      "tb/soc_bus_tb.sv"
+    ],
+    "pass_marker": "SOC_BUS TB: ALL TESTS PASSED",
+    "seeds": [
+      1
+    ]
+  },
+  {
+    "name": "csr",
+    "top": "csr_tb",
+    "sources": [
+      "rtl/generated/example16_csr.sv",
+      "tb/csr_tb.sv"
+    ],
+    "pass_marker": "CSR TB: PASS",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

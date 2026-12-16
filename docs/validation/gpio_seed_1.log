@@ -1,0 +1,7 @@
+  PASS AXI write: gpio_out = 000000a5
+  PASS AXI read:  readback = 000000a5
+  PASS AXI read:  gpio_in  = cafe0007
+  PASS completion: 3 acc_ready pulses for 3 transactions
+
+AXI4-LITE M2S TB: ALL TESTS PASSED
+- /workspace/scratch/e2b5a92e5bea/rv32i-soc/tb/axi/axi_m2s_tb.sv:111: Verilog $finish

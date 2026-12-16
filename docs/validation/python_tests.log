@@ -1,0 +1,14 @@
+test_c_header (test_tools.GeneratorTests.test_c_header) ... ok
+test_duplicate (test_tools.GeneratorTests.test_duplicate) ... ok
+test_failure_detection (test_tools.GeneratorTests.test_failure_detection) ... ok
+test_fields (test_tools.GeneratorTests.test_fields) ... ok
+test_invalid (test_tools.GeneratorTests.test_invalid) ... ok
+test_narrow_register_reset_and_strobes (test_tools.GeneratorTests.test_narrow_register_reset_and_strobes) ... ok
+test_reproducible (test_tools.GeneratorTests.test_reproducible) ... ok
+test_stale_check (test_tools.GeneratorTests.test_stale_check) ... ok
+test_timeout (test_tools.GeneratorTests.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.285s
+
+OK
