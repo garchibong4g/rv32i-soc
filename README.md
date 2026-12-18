@@ -15,6 +15,16 @@ bus backpressure.
 | `stall`    | same layer correct under random AXI backpressure                    |
 | `socprog`  | **CPU runs compiled C that drives the accelerator over AXI**         |
 
+## Local SoC instruction regression
+
+In a local constrained-random regression, the scoreboard checked **40,000
+retired RV32I instructions** against a reference model and reported **zero
+mismatches**. The run log has not been uploaded.
+
+The separate `stall` test exercises AXI4-Lite backpressure. It exposed a
+[read-data overwrite in the accelerator wrapper](rtl/axi/README.md) when
+the receiver delayed accepting a response.
+
 ## Architecture
 - **Instruction fetch:** tightly-coupled single-cycle IMEM (full speed).
 - **Data path:** core data port → light AXI bridge → single-cycle AXI4-Lite
